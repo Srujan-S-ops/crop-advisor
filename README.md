@@ -35,6 +35,8 @@ The process ([`track-a/PublicStaticVoidMain_Process.rmp`](track-a/PublicStaticVo
 
 Naive Bayes's only test errors were two rice records predicted as jute. Humidity, potassium and nitrogen carry the most information; soil pH the least.
 
+[`track-a/Crop_Profiles.rmp`](track-a/Crop_Profiles.rmp) calculates each crop's average and standard deviation for the seven readings; these are the profiles the app uses.
+
 To run it: open the `.rmp` in RapidMiner AI Studio with the CSV in the same folder (if Read CSV loses the path, browse to the CSV), then press Run.
 
 ## Track B: the app
@@ -50,7 +52,7 @@ To run it: open the `.rmp` in RapidMiner AI Studio with the CSV in the same fold
   ```
 - The look (WebGL waves, info panels, example-record buttons) is custom code in [`track-b/theme/web/main.scss`](track-b/theme/web/main.scss) and [`track-b/theme/web/js/runtime.js`](track-b/theme/web/js/runtime.js). It does not affect the results.
 
-**Note:** the app uses the same averages and spreads as Naive Bayes but leaves out Naive Bayes's per-crop spread term. In a 10-fold check this rule scores 98.86%, against 99.45% for full Naive Bayes. [`docs/Mendix_NaiveBayes_Steps.md`](docs/Mendix_NaiveBayes_Steps.md) describes how to add the term. App checks reuse rows from the same dataset, so they confirm the app's behaviour rather than measure new accuracy.
+**Note:** the app uses the same averages and spreads as Naive Bayes but leaves out Naive Bayes's per-crop spread term. In a 10-fold check this rule scores 98.86%, against 99.45% for full Naive Bayes. The per-crop values of that term are in [`verification/Mendix_LogSpread.csv`](verification/Mendix_LogSpread.csv). App checks reuse rows from the same dataset, so they confirm the app's behaviour rather than measure new accuracy.
 
 ## Other files
 
