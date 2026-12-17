@@ -35,9 +35,9 @@ The process ([`track-a/PublicStaticVoidMain_Process.rmp`](track-a/PublicStaticVo
 
 Naive Bayes's only test errors were two rice records predicted as jute. Humidity, potassium and nitrogen carry the most information; soil pH the least.
 
-[`track-a/Crop_Profiles.rmp`](track-a/Crop_Profiles.rmp) calculates each crop's average and standard deviation for the seven readings; these are the profiles the app uses.
+[`track-a/Crop_Profiles.rmp`](track-a/Crop_Profiles.rmp) calculates each crop's average and standard deviation for the seven readings; these are the profiles the app uses. It writes `crop_profiles.csv`.
 
-To run it: open the `.rmp` in RapidMiner AI Studio with the CSV in the same folder (if Read CSV loses the path, browse to the CSV), then press Run.
+To run either process: open the `.rmp` in RapidMiner AI Studio with `PublicStaticVoidMain_Dataset.csv` in the same folder (if Read CSV loses the path, browse to the CSV), then press Run.
 
 ## Track B: the app
 
