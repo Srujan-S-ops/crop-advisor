@@ -1,0 +1,20 @@
+Crop Advisor    /    Run on 16 December 2026
+
+The installed RapidMiner engine ran the submitted file and the same pair of files moved to another directory on this laptop. All three confusion matrices matched across runs. Open the .rmp directly from disk with the submitted CSV beside it.
+
+Decision Tree    431/440    97.95%    Kappa 0.9786
+Naive Bayes    438/440    99.55%    Kappa 0.9952
+Random Forest    437/440    99.32%    Kappa 0.9929
+
+The exported matrices use actual rows and predicted columns. AI Studio shows the transpose. Naive Bayes misclassified two rice samples as jute.
+2,200 unique records, no missing values, 22 classes of 100. Split seed 1992. The profile aggregation matched the original RapidMiner output byte for byte.
+
+Mendix Studio Pro 11.12.9
+Local runtime and browser test on a copy. All five cases reproduced both crop names, the scores and match notes. History increased from 5 to 10 on the copy. The original still has 5 entries.
+The actual stored rice P_sd is 7.91 and orange Rain_avg is 110.48. The rounded helper CSV has 7.90 and 110.47. Use Mendix_22_profiles.csv for exact reproduction. The two differences did not change the five crop pairs or warnings.
+Project check returned zero errors. Warnings by module
+Atlas_Core    9
+Atlas_Web_Content    7
+FeedbackModule    1
+These warnings concern template widgets, unused variables, menu actions and validation text. None is in MyFirstModule.
+The application has security switched off. Keep the demo local until access to profiles and saved entries is restricted.
