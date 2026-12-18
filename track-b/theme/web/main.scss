@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DotGothic16&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DotGothic16&family=Noto+Sans+Kannada:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600&display=swap");
 @import url("https://db.onlinewebfonts.com/c/8cb707a9b8a73f8a7403336b861c3074?family=BubbledotICG-FinePos");
 @import "custom-variables";
 @import "theme-dark";
@@ -62,7 +62,7 @@ body.rt-on .layout-atlas .topbar, body.rt-on .region-topbar, body.rt-on .ca-cont
 .rt-overlay { z-index: 10; } .rt-menu, .rt-sheet { z-index: 11; }
 .rt-menu-open .rt-header { z-index: 12; }
 
-.rt-header { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 100%; max-width: 720px; gap: clamp(18px, 2.8vw, 28px);
+.rt-header { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 100%; max-width: 860px; gap: clamp(14px, 2.2vw, 24px);
   animation: rt-slideDown .7s cubic-bezier(.22, 1, .36, 1) both; }
 .rt-logo { width: clamp(40px, 4.4vw, 46px); height: clamp(40px, 4.4vw, 46px); border-radius: 50%; background: #fff; box-shadow: var(--nav-shadow);
   display: grid; place-items: center; flex-shrink: 0; transition: transform .3s;
@@ -79,6 +79,39 @@ body.rt-on .layout-atlas .topbar, body.rt-on .region-topbar, body.rt-on .ca-cont
 .rt-signin { display: inline-flex; align-items: center; height: clamp(44px, 5.2vw, 48px); padding: 0 24px !important; background: var(--pill-dark);
   color: var(--sign-in-text) !important; border-radius: 999px; box-shadow: var(--nav-shadow); font-weight: 500; font-size: clamp(13px, 1.4vw, 15px); transition: all .25s;
   &:hover { background: #323234; color: #fff !important; transform: translateY(-1px); } }
+// Language dropdown (home page): English, Kannada, Hindi, Telugu, Tamil, Marathi
+.rt-lang { position: relative; flex-shrink: 0; }
+.rt-lang-btn { display: inline-flex; align-items: center; gap: 8px; height: clamp(44px, 5.2vw, 48px); padding: 0 14px 0 16px !important; border: 0; border-radius: 999px;
+  background: var(--pill-dark); color: var(--sign-in-text); box-shadow: var(--nav-shadow); font: 500 clamp(13px, 1.4vw, 15px)/1 var(--font-sans); cursor: pointer; transition: all .25s;
+  svg { width: 17px; height: 17px; flex-shrink: 0; }
+  .rt-chev { width: 15px; height: 15px; transition: transform .25s; }
+  &:hover { background: #323234; color: #fff; }
+  &[aria-expanded=true] { background: #fff; color: #000; }
+  &[aria-expanded=true] .rt-chev { transform: rotate(180deg); }
+  &:focus-visible { outline: 2px solid #fff; outline-offset: 3px; } }
+.rt-lang-list { position: absolute; right: 0; top: calc(100% + 8px); min-width: 180px; margin: 0 !important; padding: 6px !important; list-style: none;
+  background: #fff; border-radius: 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, .45); animation: rt-menuIn .25s cubic-bezier(.22, 1, .36, 1) both; z-index: 5;
+  li { margin: 0; padding: 0 !important; }
+  button { display: flex; align-items: center; width: 100%; padding: 11px 14px !important; border: 0; border-radius: 14px; background: transparent; color: #222;
+    font-size: 15.5px; line-height: 1.2; text-align: left; cursor: pointer; transition: background .15s; }
+  button:hover, button:focus-visible { background: #f1f1f1; outline: 0; }
+  button[aria-checked=true] { background: #111; color: #fff; }
+  button[aria-checked=true]::after { content: ""; width: 6px; height: 6px; margin-left: auto; border-radius: 50%; background: #fff; } }
+.rt-lang-list[hidden] { display: none; }
+// Indian scripts have no pixel font: Noto per script, same sizes and blend
+.rt[lang=kn], .rt [lang=kn] { font-family: "Noto Sans Kannada", var(--font-sans); }
+.rt[lang=hi], .rt [lang=hi] { font-family: "Noto Sans Devanagari", var(--font-sans); }
+.rt[lang=mr], .rt [lang=mr] { font-family: "Noto Sans Devanagari", var(--font-sans); }
+.rt[lang=te], .rt [lang=te] { font-family: "Noto Sans Telugu", var(--font-sans); }
+.rt[lang=ta], .rt [lang=ta] { font-family: "Noto Sans Tamil", var(--font-sans); }
+.rt [lang=en] { font-family: var(--font-sans); }
+.rt:not([lang=en]) .rt-headline { font-weight: 600; letter-spacing: -.02em; line-height: 1.3; font-size: clamp(26px, 5.4vw, 70px); }
+.rt[lang=kn] .rt-headline, .rt[lang=kn] .rt-sheet h2 { font-family: "Noto Sans Kannada", var(--font-sans); }
+.rt[lang=hi] .rt-headline, .rt[lang=hi] .rt-sheet h2 { font-family: "Noto Sans Devanagari", var(--font-sans); }
+.rt[lang=mr] .rt-headline, .rt[lang=mr] .rt-sheet h2 { font-family: "Noto Sans Devanagari", var(--font-sans); }
+.rt[lang=te] .rt-headline, .rt[lang=te] .rt-sheet h2 { font-family: "Noto Sans Telugu", var(--font-sans); }
+.rt[lang=ta] .rt-headline, .rt[lang=ta] .rt-sheet h2 { font-family: "Noto Sans Tamil", var(--font-sans); }
+.rt:not([lang=en]) .rt-sheet h2 { font-weight: 600; }
 .rt-burger { display: none; width: 48px; height: 48px; border-radius: 50%; background: var(--pill-dark) !important; position: relative; flex-shrink: 0;
   span { position: absolute; left: 15px; width: 18px; height: 1.5px; background: #fff; transition: transform .3s, background .3s, opacity .3s; }
   span:nth-child(1) { top: 17px; } span:nth-child(2) { top: 23.25px; } span:nth-child(3) { top: 29.5px; }
@@ -170,8 +203,8 @@ body.rt-on .layout-atlas .topbar, body.rt-on .region-topbar, body.rt-on .ca-cont
 // ---- Recommendation page (black and white, to match) ------------------------------
 .ca-ws-outer { position: relative; max-width: 1200px; margin: 0 auto; padding: clamp(14px, 2.2vw, 28px) clamp(14px, 3vw, 32px) 40px !important; }
 .ca-ws-outer > .row > [class*=col] { padding: 0; }
-.ca-ws > .mx-dataview-content::before { content: "Crop recommendation"; display: block; color: #fff; font: 400 clamp(34px, 5vw, 64px)/1.12 var(--font-display); letter-spacing: -.04em; }
-.ca-ws > .mx-dataview-content::after { content: "Naive Bayes · 22 crops · 2,200 field records · 99.55% accuracy"; display: block;
+.ca-ws > .mx-dataview-content::before { content: var(--ca-title, "Crop recommendation"); display: block; color: #fff; font: 400 clamp(34px, 5vw, 64px)/1.12 var(--font-display); letter-spacing: -.04em; }
+.ca-ws > .mx-dataview-content::after { content: var(--ca-foot, "Naive Bayes · 22 crops · 2,200 field records · 99.55% accuracy"); display: block;
   margin: 10px 2px 0; font: 500 13px/1.6 var(--font-sans); color: var(--muted); }
 .ca-ws-grid, .ca-ws-grid > .row { padding: 0 !important; margin: 0 !important; }
 .ca-ws-grid > .row { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 18px !important; }
@@ -303,3 +336,14 @@ body.rt-wsctl .ca-col-in .mx-name-textBox7 { grid-column: auto; }
   .rt-anim { opacity: 1; transform: none; filter: none; } .rt-sub.rt-anim { opacity: .94; }
   .rt-headline span { opacity: 1; transform: none; }
 }
+
+// Recommendation page in the chosen language: the Noto font for that script replaces the pixel and Inter faces
+body[data-ca-lang=kn] { --font-display: "Noto Sans Kannada", sans-serif; --font-sans: "Noto Sans Kannada", "Inter", "Segoe UI", sans-serif; }
+body[data-ca-lang=hi] { --font-display: "Noto Sans Devanagari", sans-serif; --font-sans: "Noto Sans Devanagari", "Inter", "Segoe UI", sans-serif; }
+body[data-ca-lang=mr] { --font-display: "Noto Sans Devanagari", sans-serif; --font-sans: "Noto Sans Devanagari", "Inter", "Segoe UI", sans-serif; }
+body[data-ca-lang=te] { --font-display: "Noto Sans Telugu", sans-serif; --font-sans: "Noto Sans Telugu", "Inter", "Segoe UI", sans-serif; }
+body[data-ca-lang=ta] { --font-display: "Noto Sans Tamil", sans-serif; --font-sans: "Noto Sans Tamil", "Inter", "Segoe UI", sans-serif; }
+body[data-ca-lang]:not([data-ca-lang=en]) .ca-ws, body[data-ca-lang]:not([data-ca-lang=en]) .ca-ws * { letter-spacing: normal !important; }
+body[data-ca-lang]:not([data-ca-lang=en]) .ca-ws > .mx-dataview-content::before { font-weight: 600; letter-spacing: normal; }
+.rt-wslang { position: fixed; top: 6px; right: clamp(14px, 3vw, 40px); z-index: 1001; }
+.rt-wslang .rt-lang-btn { height: 38px; }
